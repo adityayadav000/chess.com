@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+   <style>
+    /* 1. Page Setup */
+    body {
+        background-color: #212121;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    }
+
+    /* 2. The Chessboard - FIXED SIZES */
+    .chessboard {
+        width: 520px; /* Standard balanced width */
+        height: 520px; /* Standard balanced height */
+        display: grid;
+        grid-template-columns: repeat(8, 1fr);
+        grid-template-rows: repeat(8, 1fr); /* CRITICAL: This ensures all squares are identical */
+        
+        /* Elegant Border & Frame */
+        border: 10px solid #312e2b; 
+        border-radius: 4px;
+        box-shadow: 0 12px 40px rgba(0,0,0,0.6);
+        background-color: #312e2b; /* Prevents tiny gaps between squares */
+    }
+
+    /* 3. The Squares */
+    .square {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        
+        /* BALANCED PIECE SIZE */
+        font-size: 42px; /* Not too huge, not too small */
+        
+        cursor: grab;
+        line-height: 1;
+        user-select: none;
+        transition: background-color 0.15s ease;
+    }
+
+    /* 4. Elegant Palette (Tournament Green & Cream) */
+    .light {
+        background-color: #ebecd0; /* Creamy White */
+    }
+
+    .dark {
+        background-color: #779556; /* Soft Tournament Green */
+    }
+
+    /* 5. Making Pieces look "Real" */
+    .square {
+        /* This color works for both the solid black pieces and the outlined white ones */
+        color: #000000; 
+        
+        /* A subtle shadow makes the icons look like high-quality physical pieces */
+        text-shadow: 0 1px 2px rgba(0,0,0,0.15);
+    }
+
+    /* Subtle hover effect on squares */
+    .square:hover {
+        filter: brightness(1.05);
+        cursor: pointer;
+    }
+
+    /* Feedback when picking up a piece */
+    .square:active {
+        cursor: grabbing;
+    }
+
+    /* Optional: Small Board Labels (1-8, A-H) */
+    .chessboard::before {
+        content: "8 7 6 5 4 3 2 1";
+        position: absolute;
+        left: -28px;
+        height: 520px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-around;
+        color: #666;
+        font-size: 11px;
+        font-weight: bold;
+    }
+        .game-result {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    background: white;
+    padding: 30px 50px;
+    border-radius: 12px;
+
+    font-size: 32px;
+    font-weight: bold;
+
+    box-shadow: 0 0 30px rgba(0,0,0,0.4);
+
+    animation: popIn 0.5s ease;
+}
+
+.hidden {
+    display: none;
+}
+
+@keyframes popIn {
+    from {
+        transform: translate(-50%, -50%) scale(0);
+    }
+    to {
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+</style>
+</head>
+<body>
+    <div class="chessboard"></div>
+    <div id="gameResult" class="game-result hidden">
+</div>
+
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js" integrity="sha512-xRllwz2gdZciIB+AkEbeq+gVhX8VB8XsfqeFbUh+SzHlN96dEduwtTuVuc2u9EROlmW9+yhRlxjif66ORpsgVA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="/javascripts/chessgame.js"></script>
+</body>
+</html>
